@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { DreamPoint } from '../types';
 import '../styles/DreamListPanel.css';
@@ -56,6 +56,13 @@ export function DreamListPanel({
     onDreamSelect(point);
     setActiveTab('inspector');
   };
+
+  // Switch to inspector when a dream is selected from the 3D view
+  useEffect(() => {
+    if (selectedPoint) {
+      setActiveTab('inspector');
+    }
+  }, [selectedPoint?.id]);
 
   return (
     <motion.div

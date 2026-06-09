@@ -6,23 +6,12 @@ import { DreamListPanel } from './components/DreamListPanel';
 import { MinimalPairViewer } from './components/MinimalPairViewer';
 import { SettingsPanel } from './components/SettingsPanel';
 import { AddDreamForm } from './components/AddDreamForm';
+import { PCValidationGame } from './components/PCValidationGame';
 import { loadDreamData, reshapeCoordinates, assignClusters } from './utils/dataLoader';
 import { generateClusterLabel, getApiKey } from './utils/openai';
-import type { DreamPoint, PrincipalComponent } from './types';
+import { PRINCIPAL_COMPONENTS } from './utils/pcConstants';
+import type { AppView, DreamPoint } from './types';
 import './App.css';
-
-const PRINCIPAL_COMPONENTS: PrincipalComponent[] = [
-  { id: 1, label: 'Peace vs Chaos' },
-  { id: 2, label: 'Joy vs Sadness' },
-  { id: 3, label: 'Anxiety vs Security' },
-  { id: 4, label: 'War vs Peace' },
-  { id: 5, label: 'Work vs Leisure' },
-  { id: 6, label: 'Primal vs Civilized' },
-  { id: 7, label: 'Light vs Darkness' },
-  { id: 8, label: 'Movement vs Stillness' },
-  { id: 9, label: 'Connection vs Isolation' },
-  { id: 10, label: 'Transformation vs Stability' },
-];
 
 function App() {
   const [dreamPoints, setDreamPoints] = useState<DreamPoint[]>([]);
@@ -38,6 +27,7 @@ function App() {
   const [isGeneratingLabel, setIsGeneratingLabel] = useState(false);
   const [vectorMultiplier, setVectorMultiplier] = useState(10);
   const [focusPoint, setFocusPoint] = useState<DreamPoint | null>(null);
+  const [activeView, setActiveView] = useState<AppView>('galaxy');
 
   const [fullCoordinates, setFullCoordinates] = useState<number[][]>([]);
 
@@ -105,6 +95,7 @@ function App() {
     // Get the latest version of this point from dreamPoints to ensure it has all data including pcScores
     const latestPoint = dreamPoints.find((p) => p.id === point.id) || point;
     setSelectedPoint(latestPoint);
+    setIsDreamListOpen(true);
     
     // Generate cluster label if we have a selected point and API key
     if (latestPoint && !clusterLabels[latestPoint.cluster]) {
@@ -193,19 +184,37 @@ function App() {
         </h1>
         <div className="header-buttons">
           <button
-            className="header-button"
-            onClick={() => setIsAddDreamOpen(true)}
-            title="Add New Dream"
+            className={`header-button view-toggle ${activeView === 'galaxy' ? 'active' : ''}`}
+            onClick={() => setActiveView('galaxy')}
+            title="Galaxy View"
           >
-            ➕
+            🌌
           </button>
           <button
-            className={`header-button ${isDreamListOpen ? 'active' : ''}`}
-            onClick={() => setIsDreamListOpen(!isDreamListOpen)}
-            title="Dream List"
+            className={`header-button view-toggle ${activeView === 'validation' ? 'active' : ''}`}
+            onClick={() => setActiveView('validation')}
+            title="PC Validation Game"
           >
-            📋
+            🎯
           </button>
+          {activeView === 'galaxy' && (
+            <>
+              <button
+                className="header-button"
+                onClick={() => setIsAddDreamOpen(true)}
+                title="Add New Dream"
+              >
+                ➕
+              </button>
+              <button
+                className={`header-button ${isDreamListOpen ? 'active' : ''}`}
+                onClick={() => setIsDreamListOpen(!isDreamListOpen)}
+                title="Dream List"
+              >
+                📋
+              </button>
+            </>
+          )}
           <button
             className="settings-button"
             onClick={() => setIsSettingsOpen(true)}
@@ -216,30 +225,39 @@ function App() {
         </div>
       </header>
 
-      <div className="app-content">
-        <AxisController
-          selectedX={selectedX}
-          selectedY={selectedY}
-          selectedZ={selectedZ}
-          onAxisChange={handleAxisChange}
-          principalComponents={PRINCIPAL_COMPONENTS}
-          vectorMultiplier={vectorMultiplier}
-          onVectorMultiplierChange={setVectorMultiplier}
-        />
-
-        <div className="main-view">
-          <GalaxyView
-            points={dreamPoints}
-            onPointClick={handlePointClick}
-            selectedPoint={selectedPoint}
-            scale={0.5}
+      <div className={`app-content ${activeView === 'validation' ? 'validation-mode' : ''}`}>
+        {activeView === 'galaxy' && (
+          <AxisController
+            selectedX={selectedX}
+            selectedY={selectedY}
+            selectedZ={selectedZ}
+            onAxisChange={handleAxisChange}
+            principalComponents={PRINCIPAL_COMPONENTS}
             vectorMultiplier={vectorMultiplier}
-            focusPoint={focusPoint}
+            onVectorMultiplierChange={setVectorMultiplier}
           />
+        )}
+
+        <div className={`main-view ${activeView === 'validation' ? 'validation-view' : ''}`}>
+          {activeView === 'galaxy' ? (
+            <GalaxyView
+              points={dreamPoints}
+              onPointClick={handlePointClick}
+              selectedPoint={selectedPoint}
+              scale={0.5}
+              vectorMultiplier={vectorMultiplier}
+              focusPoint={focusPoint}
+            />
+          ) : (
+            <PCValidationGame
+              dreamPoints={dreamPoints}
+              principalComponents={PRINCIPAL_COMPONENTS}
+            />
+          )}
         </div>
 
         <AnimatePresence>
-          {isDreamListOpen && (
+          {activeView === 'galaxy' && isDreamListOpen && (
             <DreamListPanel
               points={dreamPoints}
               selectedPoint={selectedPoint}
@@ -249,7 +267,6 @@ function App() {
               onClose={() => setIsDreamListOpen(false)}
               onFocusPoint={(point) => {
                 setFocusPoint(point);
-                // Reset after animation completes (1.5s + buffer)
                 setTimeout(() => setFocusPoint(null), 2000);
               }}
             />
@@ -257,10 +274,12 @@ function App() {
         </AnimatePresence>
       </div>
 
-      <MinimalPairViewer
-        activeAxis={activeAxis}
-        principalComponents={PRINCIPAL_COMPONENTS}
-      />
+      {activeView === 'galaxy' && (
+        <MinimalPairViewer
+          activeAxis={activeAxis}
+          principalComponents={PRINCIPAL_COMPONENTS}
+        />
+      )}
 
       <SettingsPanel
         isOpen={isSettingsOpen}

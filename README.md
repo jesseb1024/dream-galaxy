@@ -77,6 +77,37 @@ The Dream Semantic Galaxy visualizes dream data as points in a 3D space, where:
 - **Score display** - Quantitative measures of semantic separation
 - **Dynamic updates** - Changes based on selected X-axis PC
 
+### 🎯 PC Validation Game
+- **Odd-one-out benchmark** - Test whether PCA pole labels match human judgment
+- **Triplet rounds** - Each round shows 3 dreams: 2 from the same pole, 1 from the opposite pole on a chosen PC dimension
+- **Difficulty tiers**:
+  - **Easy** - Dreams are far apart on the PC axis (high magnitude, large separation)
+  - **Medium** - Moderate score magnitudes and separation
+  - **Hard** - Dreams are closer together, making the odd one harder to spot
+- **Pole convention** - Positive score (≥ 0) maps to the first pole in the label (e.g. "Peace" in "Peace vs Chaos"); negative maps to the second pole. PCA sign is arbitrary — interpret exported results accordingly.
+- **Analytics** - Every answer is logged to browser localStorage with response time, PC scores, triplet spread, and odd separation
+- **Export** - Download results as CSV or JSON for analysis in spreadsheets, R, or Python
+- **Access** - Click the 🎯 button in the header to switch from Galaxy view to Validation mode
+
+#### Export CSV Columns
+| Column | Description |
+|--------|-------------|
+| `pcId` / `pcLabel` | Which Principal Component was tested |
+| `difficulty` | easy, medium, or hard |
+| `dreamId1-3` / `score1-3` | The three dreams and their PC scores |
+| `majorityPole` | Which pole the two matching dreams belong to |
+| `oddPosition` | Index (0-2) of the correct odd dream |
+| `userChoice` | Index the player selected |
+| `correct` | Whether the player was right |
+| `responseTimeMs` | Time to answer |
+| `tripletSpread` | max(scores) - min(scores) — how spread out the triplet is |
+| `oddSeparation` | Min distance from odd score to nearest majority score |
+
+#### Analysis Ideas
+- **Accuracy by PC** — Which dimensions do humans disagree with most? Flag weak or mislabeled PCs.
+- **Accuracy vs tripletSpread** — Validate that harder (closer) triplets produce lower accuracy.
+- **Pole bias** — Are errors systematic on one pole? May indicate sign or label inversion.
+
 ### 🎨 Design
 - **Cyberpunk dark theme** - Modern, scientific aesthetic
 - **Cyan/magenta color scheme** - High contrast for visibility
@@ -357,7 +388,8 @@ Potential improvements:
 - [ ] Advanced clustering algorithms (k-means, DBSCAN)
 - [ ] Multi-select dreams for comparison
 - [ ] Timeline/date-based filtering
-- [ ] Statistical analysis panel
+- [x] PC validation game with exportable analytics
+- [ ] Extended statistical analysis panel
 - [ ] Export high-resolution screenshots
 - [ ] VR/AR mode support
 - [ ] Real-time collaboration

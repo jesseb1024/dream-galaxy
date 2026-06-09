@@ -109,6 +109,16 @@
   transition: margin-right 0.3s ease;
 }
 
+.main-view.validation-view {
+  margin-left: 0;
+  margin-right: 0;
+  margin-bottom: 0;
+}
+
+.app-content.validation-mode {
+  padding-top: 60px;
+}
+
 .label-generating-overlay {
   position: fixed;
   bottom: 150px;

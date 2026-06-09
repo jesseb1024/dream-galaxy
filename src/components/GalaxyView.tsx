@@ -1,5 +1,5 @@
 import { useRef, useMemo, useEffect } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import type { DreamPoint } from '../types';
@@ -39,7 +39,11 @@ function PointCloud({
   vectorMultiplier: number;
 }) {
   const pointsRef = useRef<THREE.Points>(null);
-  const { camera, raycaster, size, gl } = useThree();
+  const { raycaster } = useThree();
+
+  useEffect(() => {
+    raycaster.params.Points = { threshold: 5 };
+  }, [raycaster]);
 
   // Find the index of the selected point
   const selectedIndex = useMemo(() => {
@@ -103,38 +107,11 @@ function PointCloud({
     }
   });
 
-  const handleClick = (event: any) => {
+  const handlePointSelect = (event: ThreeEvent<PointerEvent>) => {
     event.stopPropagation();
-    
-    if (!pointsRef.current || !geometry) return;
-    
-    // Get the canvas element and its bounding rect
-    const canvas = gl.domElement;
-    const rect = canvas.getBoundingClientRect();
-    
-    // Calculate mouse position in normalized device coordinates
-    const mouse = new THREE.Vector2();
-    mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-    mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-
-    // Update raycaster with camera and mouse position
-    raycaster.setFromCamera(mouse, camera);
-    
-    // Set a threshold for point selection (larger value = easier to click)
-    raycaster.params.Points = { threshold: 0.2 };
-    
-    const intersects = raycaster.intersectObject(pointsRef.current);
-    
-    if (intersects.length > 0 && intersects[0].index !== undefined) {
-      const index = intersects[0].index;
-      if (index >= 0 && index < points.length) {
-        onPointClick(points[index]);
-      }
-    } else {
-      // Only clear selection if clicking on empty space, not if clicking on a UI element
-      if (event.target === canvas) {
-        onPointClick(null);
-      }
+    const index = event.index ?? event.intersections[0]?.index;
+    if (index !== undefined && index >= 0 && index < points.length) {
+      onPointClick(points[index]);
     }
   };
 
@@ -143,13 +120,8 @@ function PointCloud({
     <points
       ref={pointsRef}
       geometry={geometry}
-      onClick={handleClick}
-      onPointerMissed={(e) => {
-        // Only clear if clicking on the canvas itself
-        if (e.target === gl.domElement) {
-          onPointClick(null);
-        }
-      }}
+      onPointerDown={handlePointSelect}
+      onClick={handlePointSelect}
     >
       <pointsMaterial
         vertexColors
@@ -258,6 +230,7 @@ export function GalaxyView(props: GalaxyViewProps) {
       <Canvas
         camera={{ position: [0, 0, 150], fov: 75 }}
         gl={{ antialias: true, alpha: true }}
+        onPointerMissed={() => props.onPointClick(null)}
       >
         <ambientLight intensity={0.5} />
         <pointLight position={[100, 100, 100]} />

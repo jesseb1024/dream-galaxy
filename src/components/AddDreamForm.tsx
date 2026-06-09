@@ -53,7 +53,8 @@ export function AddDreamForm({ onDreamAdded, onClose, existingPoints = [] }: Add
       }
 
       const embeddingData = await embeddingResponse.json();
-      const embedding = embeddingData.data[0].embedding;
+      const _embedding = embeddingData.data[0].embedding;
+      void _embedding;
 
       // Classify using the fine-tuned model
       const classificationResponse = await fetch('https://api.openai.com/v1/chat/completions', {
@@ -95,7 +96,7 @@ export function AddDreamForm({ onDreamAdded, onClose, existingPoints = [] }: Add
       if (existingPoints.length > 0) {
         // Simple approach: use average coordinates of cluster
         // In a production system, you'd compute cosine similarity with all embeddings
-        const clusterPoints = existingPoints.filter((_, idx) => {
+        const clusterPoints = existingPoints.filter(() => {
           // This is a simplified approach - in reality you'd compare embeddings
           return Math.random() > 0.9; // Sample some points
         });
