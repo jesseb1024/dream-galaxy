@@ -1,0 +1,110 @@
+.inspector-panel {
+  position: fixed;
+  right: 0;
+  top: 60px;
+  width: 380px;
+  height: calc(100vh - 60px);
+  background: linear-gradient(180deg, rgba(26, 26, 46, 0.95) 0%, rgba(22, 33, 62, 0.95) 100%);
+  border-left: 2px solid #00ffff33;
+  padding: 20px;
+  overflow-y: auto;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+.inspector-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.inspector-panel::-webkit-scrollbar-track {
+  background: rgba(0, 255, 255, 0.05);
+}
+
+.inspector-panel::-webkit-scrollbar-thumb {
+  background: #00ffff88;
+  border-radius: 3px;
+}
+
+.inspector-panel::-webkit-scrollbar-thumb:hover {
+  background: #00ffff;
+}
+
+.inspector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #00ffff33;
+  padding-bottom: 12px;
+}
+
+.inspector-header h3 {
+  color: #00ffff;
+  font-size: 18px;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.inspector-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dream-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(0, 255, 255, 0.05);
+  border: 1px solid #00ffff33;
+  border-radius: 8px;
+}
+
+.meta-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.meta-label {
+  color: #00ffff88;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.meta-value {
+  color: #00ffff;
+  font-family: 'Courier New', monospace;
+}
+
+.dream-text-container {
+  padding: 16px;
+  background: rgba(0, 255, 255, 0.05);
+  border: 1px solid #00ffff33;
+  border-radius: 8px;
+}
+
+.dream-text-container h4 {
+  color: #00ffff;
+  font-size: 14px;
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid #00ffff33;
+  padding-bottom: 8px;
+}
+
+.dream-text {
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+  font-family: 'Georgia', serif;
+  text-align: justify;
+}
+

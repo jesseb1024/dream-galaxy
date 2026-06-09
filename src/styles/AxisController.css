@@ -1,0 +1,147 @@
+.axis-controller {
+  position: fixed;
+  left: 0;
+  top: 60px;
+  width: 280px;
+  height: calc(100vh - 60px);
+  background: linear-gradient(180deg, rgba(26, 26, 46, 0.95) 0%, rgba(22, 33, 62, 0.95) 100%);
+  border-right: 2px solid #00ffff33;
+  padding: 20px;
+  overflow-y: auto;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+.axis-controller::-webkit-scrollbar {
+  width: 6px;
+}
+
+.axis-controller::-webkit-scrollbar-track {
+  background: rgba(0, 255, 255, 0.05);
+}
+
+.axis-controller::-webkit-scrollbar-thumb {
+  background: #00ffff88;
+  border-radius: 3px;
+}
+
+.axis-controller::-webkit-scrollbar-thumb:hover {
+  background: #00ffff;
+}
+
+.controller-title {
+  color: #00ffff;
+  font-size: 18px;
+  margin: 0 0 24px 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  border-bottom: 1px solid #00ffff33;
+  padding-bottom: 12px;
+}
+
+.axis-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.axis-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.axis-selector label {
+  color: #00ffff;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cyber-select {
+  padding: 10px 12px;
+  background: rgba(0, 255, 255, 0.05);
+  border: 1px solid #00ffff33;
+  border-radius: 6px;
+  color: #00ffff;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2300ffff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 35px;
+}
+
+.cyber-select:hover {
+  border-color: #00ffff;
+  background-color: rgba(0, 255, 255, 0.1);
+}
+
+.cyber-select:focus {
+  outline: none;
+  border-color: #00ffff;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+.cyber-select option {
+  background: #1a1a2e;
+  color: #00ffff;
+  padding: 8px;
+}
+
+.cyber-slider {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(0, 255, 255, 0.1);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.cyber-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00ffff, #0080ff);
+  border: 2px solid #00ffff;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  transition: all 0.3s;
+}
+
+.cyber-slider::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+  transform: scale(1.1);
+}
+
+.cyber-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00ffff, #0080ff);
+  border: 2px solid #00ffff;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  transition: all 0.3s;
+}
+
+.cyber-slider::-moz-range-thumb:hover {
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+  transform: scale(1.1);
+}
+
+.help-text {
+  margin-top: 4px;
+  color: #00ffff88;
+  font-size: 11px;
+  line-height: 1.4;
+}
+

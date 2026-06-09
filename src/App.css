@@ -1,0 +1,129 @@
+.app {
+  width: 100vw;
+  height: 100vh;
+  background: #0a0a0a;
+  color: #00ffff;
+  overflow: hidden;
+  position: relative;
+  font-family: 'Courier New', 'Monaco', monospace;
+}
+
+.loading-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: #0a0a0a;
+}
+
+.loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 3px solid #00ffff33;
+  border-top-color: #00ffff;
+  border-radius: 50%;
+  margin-bottom: 20px;
+}
+
+.app-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  background: linear-gradient(180deg, rgba(0, 255, 255, 0.1) 0%, transparent 100%);
+  border-bottom: 1px solid #00ffff33;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+.app-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.title-glow {
+  text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff;
+  background: linear-gradient(90deg, #00ffff, #ff00ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.header-button,
+.settings-button {
+  background: transparent;
+  border: 1px solid #00ffff;
+  color: #00ffff;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.header-button:hover,
+.settings-button:hover {
+  background: rgba(0, 255, 255, 0.1);
+  box-shadow: 0 0 15px #00ffff;
+  transform: rotate(90deg);
+}
+
+.header-button.active {
+  background: rgba(0, 255, 255, 0.2);
+  box-shadow: 0 0 20px #00ffff;
+}
+
+.app-content {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding-top: 60px;
+  position: relative;
+}
+
+.main-view {
+  flex: 1;
+  position: relative;
+  margin-left: 300px;
+  margin-right: 420px;
+  margin-bottom: 200px;
+  transition: margin-right 0.3s ease;
+}
+
+.label-generating-overlay {
+  position: fixed;
+  bottom: 150px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2000;
+  pointer-events: none;
+}
+
+.label-generating {
+  background: rgba(0, 255, 255, 0.1);
+  border: 1px solid #00ffff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  color: #00ffff;
+  font-size: 14px;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+}
